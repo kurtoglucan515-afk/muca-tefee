@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="HAIREFE Premium Barber - Saç, sakal ve kişisel bakım deneyimi.">
+  <title>HAIREFE | Premium Barber</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="loader" id="loader">
+    <h1>HAIREFE</h1>
+    <p>THE ART OF GROOMING</p>
+  </div>
+
+  <header class="header">
+    <a href="#" class="logo" onclick="navigate('home');return false;">
+      HAIREFE<span>.</span>
+      <small>PREMIUM BARBER</small>
+    </a>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+      <a href="#home" onclick="navigate('home')">Ana Sayfa</a>
+      <a href="#styles" onclick="navigate('styles')">Saç Modelleri</a>
+      <a href="#booking" onclick="navigate('booking')">Randevu</a>
+      <a href="#products" onclick="navigate('products')">Ürünler</a>
+      <a href="#prices" onclick="navigate('prices')">Fiyatlar</a>
+      <a href="#reviews" onclick="navigate('reviews')">Yorumlar</a>
+    </nav>
+
+    <button class="music-button" id="musicButton" onclick="toggleMusic()">
+      ♫ MÜZİK AÇ
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- ANA SAYFA -->
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">WELCOME TO HAIREFE</p>
+          <h1>YOUR STYLE.<br><span>YOUR IDENTITY.</span></h1>
+          <p class="hero-description">
+            Tarzını yeniden keşfet. Profesyonel dokunuşlarla
+            kendinin en iyi versiyonunu ortaya çıkar.
+          </p>
+          <button class="gold-button" onclick="navigate('booking')">
+            RANDEVU OLUŞTUR ↗
+          </button>
+          <button class="outline-button" onclick="navigate('styles')">
+            STİLİNİ KEŞFET
+          </button>
+        </div>
+        <div class="hero-image"></div>
+        <div class="hero-number">01 / HAIREFE EXPERIENCE</div>
+      </div>
+
+      <div class="features">
+        <div><span>01</span><h3>USTALIK</h3><p>Profesyonel saç tasarımı.</p></div>
+        <div><span>02</span><h3>KALİTE</h3><p>Premium bakım ürünleri.</p></div>
+        <div><span>03</span><h3>STİL</h3><p>Sana özel görünüm.</p></div>
+      </div>
+    </section>
+
+    <!-- SAÇ MODELLERİ -->
+    <section class="page" id="styles">
+      <div class="section-heading">
+        <p class="eyebrow">PERSONAL STYLE</p>
+        <h2>FIND YOUR <span>STYLE.</span></h2>
+        <p>Yüz şekline göre sana uygun saç modelini keşfet.</p>
+      </div>
+
+      <div class="face-selector">
+        <label>Yüz şeklini seç:</label>
+        <select id="faceType" onchange="showStyles()">
+          <option value="oval">Oval yüz</option>
+          <option value="round">Yuvarlak yüz</option>
+          <option value="square">Kare yüz</option>
+          <option value="long">Uzun yüz</option>
+        </select>
+      </div>
+
+      <div class="style-results" id="styleResults"></div>
+    </section>
+
+    <!-- RANDEVU -->
+    <section class="page" id="booking">
+      <div class="section-heading">
+        <p class="eyebrow">BOOK YOUR EXPERIENCE</p>
+        <h2>MAKE AN <span>APPOINTMENT.</span></h2>
+        <p>Kendine zaman ayır. Randevunu hemen oluştur.</p>
+      </div>
+
+      <form class="booking-form" id="bookingForm">
+        <label>Ad Soyad</label>
+        <input id="customerName" type="text" placeholder="Adınız soyadınız" required>
+
+        <label>Telefon</label>
+        <input id="customerPhone" type="tel" placeholder="05XX XXX XX XX" required>
+
+        <label>Hizmet</label>
+        <select id="service" required>
+          <option value="Saç Kesimi">Saç Kesimi - 500 TL</option>
+          <option value="Sakal Kesimi">Sakal Kesimi - 250 TL</option>
+          <option value="Saç + Sakal">Saç + Sakal - 700 TL</option>
+          <option value="Cilt Bakımı">Cilt Bakımı - 600 TL</option>
+          <option value="VIP Bakım">VIP Bakım - 1200 TL</option>
+        </select>
+
+        <label>Berber</label>
+        <select id="barber">
+          <option>Fark etmez</option>
+          <option>hüseyin avcı</option>
+          <option>lütfi kürtoğlu</option>
+        </select>
+
+        <label>Tarih</label>
+        <input type="date" id="bookingDate" required>
+
+        <label>Saat</label>
+        <select id="bookingTime" required>
+          <option>10:00</option>
+          <option>11:00</option>
+          <option>12:00</option>
+          <option>13:00</option>
+          <option>14:00</option>
+          <option>15:00</option>
+          <option>16:00</option>
+          <option>17:00</option>
+          <option>18:00</option>
+        </select>
+
+        <button type="submit" class="gold-button full">
+          WHATSAPP İLE RANDEVU OLUŞTUR ↗
+        </button>
+      </form>
+    </section>
+
+    <!-- ÜRÜNLER -->
+    <section class="page" id="products">
+      <div class="section-heading">
+        <p class="eyebrow">PREMIUM COLLECTION</p>
+        <h2>GROOMING <span>PRODUCTS.</span></h2>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image wax"></div>
+          <h3>MAT WAX</h3>
+          <p>Doğal mat görünüm ve güçlü tutuş.</p>
+          <strong>350 TL</strong>
+        </article>
+        <article class="product-card">
+          <div class="product-image shampoo"></div>
+          <h3>HAIR SHAMPOO</h3>
+          <p>Günlük saç bakım şampuanı.</p>
+          <strong>420 TL</strong>
+        </article>
+        <article class="product-card">
+          <div class="product-image beard"></div>
+          <h3>BEARD OIL</h3>
+          <p>Sakal için besleyici bakım yağı.</p>
+          <strong>300 TL</strong>
+        </article>
+        <article class="product-card">
+          <div class="product-image cream"></div>
+          <h3>HAIR CREAM</h3>
+          <p>Saçlara yumuşaklık ve bakım.</p>
+          <strong>390 TL</strong>
+        </article>
+      </div>
+    </section>
+
+    <!-- FİYATLAR -->
+    <section class="page" id="prices">
+      <div class="section-heading">
+        <p class="eyebrow">OUR SERVICES</p>
+        <h2>PRICE <span>LIST.</span></h2>
+      </div>
+
+      <div class="price-list">
+        <div><span>Saç Kesimi</span><strong>500 TL</strong></div>
+        <div><span>Sakal Kesimi</span><strong>250 TL</strong></div>
+        <div><span>Saç + Sakal</span><strong>700 TL</strong></div>
+        <div><span>Cilt Bakımı</span><strong>600 TL</strong></div>
+        <div><span>VIP Bakım</span><strong>1.200 TL</strong></div>
+      </div>
+
+      <button class="gold-button" onclick="navigate('booking')">
+        RANDEVU AL
+      </button>
+    </section>
+
+    <!-- YORUMLAR -->
+    <section class="page" id="reviews">
+      <div class="section-heading">
+        <p class="eyebrow">CUSTOMER EXPERIENCE</p>
+        <h2>CLIENT <span>REVIEWS.</span></h2>
+      </div>
+
+      <div class="review-grid" id="reviewList">
+        <article class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>Kesim gerçekten çok başarılı. Çok memnun kaldım.</p>
+          <strong>Müşteri 01</strong>
+        </article>
+        <article class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>Modern tasarım, kaliteli hizmet ve harika sonuç.</p>
+          <strong>Müşteri 02</strong>
+        </article>
+      </div>
+
+      <form id="reviewForm" class="booking-form">
+        <h3>Sen de değerlendirme yap</h3>
+        <input id="reviewName" placeholder="Adınız" required>
+        <select id="reviewRating">
+          <option value="5">★★★★★</option>
+          <option value="4">★★★★</option>
+          <option value="3">★★★</option>
+          <option value="2">★★</option>
+          <option value="1">★</option>
+        </select>
+        <textarea id="reviewText" placeholder="Yorumunuz..." required></textarea>
+        <button class="gold-button full">YORUM GÖNDER</button>
+      </form>
+    </section>
+
+  </main>
+
+
+
+<script src="./script.js"></script>
+  <footer>
+    <h2>HAIREFE<span>.</span></h2>
+    <p>THE ART OF GROOMING.</p>
+    <p>© 2026 HAIREFE. ALL RIGHTS RESERVED.</p>
+  </footer>
+
+  <audio id="lofiMusic" src="assets/lofi.mp3" loop preload="none"></audio>
+
+  <script src="script.js"></script>
+<audio id="lofiMusic" loop preload="auto">
+    <source src="./assets/lofi.mp3" type="audio/mpeg">
+</audio>
+
+<script src="./script.js"></script>
+</body>
+</html>
